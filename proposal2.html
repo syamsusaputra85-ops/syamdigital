@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Proposal & RAB - Sulteng Soundscape / Berani Harmoni Fest 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f3d5e;
+      --primary-light: #1a5b88;
+      --accent: #d97706;
+      --bg-page: #e5e7eb;
+      --bg-card: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border: #d1d5db;
+      --row-alt: #f8fafc;
+      --subtotal-bg: #eef2f6;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      font-size: 14px;
+      padding: 20px 12px 90px;
+    }
+
+    /* Action Bar (Desktop top, Mobile sticky bottom) */
+    .action-bar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(15, 61, 94, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-download:active {
+      transform: scale(0.97);
+    }
+
+    /* Document Container */
+    .document {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: var(--bg-card);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, var(--primary) 0%, #09263b 100%);
+      color: #ffffff;
+      padding: 32px 36px 28px;
+      border-bottom: 5px solid var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.25);
+      border: 1px solid var(--accent);
+      color: #fde68a;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hero-header .subtitle {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 12px;
+    }
+
+    .meta-item span {
+      display: block;
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    .meta-item strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Content */
+    .content {
+      padding: 28px 36px 36px;
+    }
+
+    section {
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .sub-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 18px 0 8px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+      background: var(--row-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .info-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .info-value {
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    ul.clean-list, ol.clean-list {
+      padding-left: 18px;
+      margin-top: 6px;
+      font-size: 13px;
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 5px;
+    }
+
+    /* Tables (Desktop & Print) */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+
+    thead th {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 9px 12px;
+      border: 1px solid var(--primary);
+    }
+
+    thead th.text-right,
+    tbody td.text-right {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--row-alt);
+    }
+
+    tbody tr.subtotal-row td {
+      background-color: var(--subtotal-bg);
+      font-weight: 700;
+      color: var(--primary);
+      border-top: 2px solid #94a3b8;
+    }
+
+    /* Summary Box */
+    .summary-box {
+      background: linear-gradient(to right, #f8fafc, #eef2f6);
+      border: 1px solid var(--primary);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 13px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .summary-line:last-child {
+      border-bottom: none;
+      padding-top: 10px;
+      margin-top: 2px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .terbilang {
+      font-size: 11.5px;
+      font-style: italic;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    /* Income Cards */
+    .income-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .income-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .income-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .income-card-header h4 {
+      font-size: 13.5px;
+      color: var(--primary);
+    }
+
+    .income-target {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 12.5px;
+    }
+
+    .surplus-banner {
+      background-color: var(--success-bg);
+      border: 1px solid #a7f3d0;
+      border-left: 5px solid #059669;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--success-text);
+    }
+
+    .surplus-banner .amount {
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Signature */
+    .signature-section {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+
+    .signature-space {
+      height: 56px;
+    }
+
+    .signature-name {
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* =========================================
+       MOBILE RESPONSIVE (HP ANDROID)
+       ========================================= */
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 0 0 84px;
+        background-color: #f1f5f9;
+        font-size: 13.5px;
+      }
+
+      .document {
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .hero-header {
+        padding: 24px 18px 20px;
+      }
+
+      .hero-header h1 {
+        font-size: 20px;
+      }
+
+      .meta-strip,
+      .info-grid,
+      .signature-section {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .content {
+        padding: 20px 16px 28px;
+      }
+
+      /* Sticky Bottom Download Button */
+      .action-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        margin: 0;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+      }
+
+      .btn-download {
+        width: 100%;
+        padding: 13px 16px;
+      }
+
+      /* Convert Tables into Mobile Cards */
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 10px;
+        padding: 10px 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+
+      tbody tr:nth-child(even) {
+        background: #ffffff;
+      }
+
+      tbody td {
+        border: none;
+        padding: 3px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        text-align: right;
+        font-size: 12.5px;
+      }
+
+      tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-muted);
+        text-align: left;
+        flex-shrink: 0;
+        font-size: 11.5px;
+      }
+
+      tbody td[data-label="Komponen"] {
+        display: block;
+        text-align: left;
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 13px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid #f1f5f9;
+        margin-bottom: 4px;
+      }
+
+      tbody td[data-label="Komponen"]::before {
+        display: none;
+      }
+
+      tbody td.text-right {
+        font-weight: 700;
+        color: var(--text-main);
+        white-space: normal;
+      }
+
+      tbody tr.subtotal-row {
+        background: var(--subtotal-bg);
+        border: 1px solid #cbd5e1;
+      }
+
+      tbody tr.subtotal-row td {
+        border-top: none;
+        color: var(--primary);
+        font-size: 13.5px;
+        padding: 2px 0;
+      }
+
+      tbody tr.subtotal-row td::before {
+        display: none;
+      }
+
+      tbody tr.subtotal-row td:first-child {
+        text-align: left;
+      }
+
+      tbody tr.subtotal-row td:last-child {
+        text-align: right;
+        margin-top: 2px;
+      }
+
+      .surplus-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* =========================================
+       PRINT / EXPORT PDF (A4 RAPI)
+       ========================================= */
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 11.5px;
+      }
+
+      .action-bar {
+        display: none !important;
+      }
+
+      .document {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+
+      .hero-header,
+      thead th,
+      tbody tr.subtotal-row td,
+      .info-grid,
+      .summary-box,
+      .surplus-banner {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      table { display: table; }
+      thead { display: table-header-group; }
+      tbody { display: table-row-group; }
+      tr { display: table-row; }
+      th, td { display: table-cell; }
+      td::before { display: none !important; }
+
+      table, .summary-box, .income-card, .surplus-banner, .signature-section {
+        page-break-inside: avoid;
+      }
+
+      .sub-title, .section-title {
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="action-bar">
+    <button class="btn-download" onclick="window.print()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      Unduh PDF
+    </button>
+  </div>
+
+  <div class="document">
+    <!-- HEADER -->
+    <header class="hero-header">
+      <div class="badge">Proposal &amp; Estimasi Anggaran (RAB)</div>
+      <h1>Sulteng Soundscape / Berani Harmoni Fest 2027</h1>
+      <p class="subtitle">"Dari Lembah hingga Pesisir, Satu Nada Sulawesi Tengah"</p>
+      <div class="meta-strip">
+        <div class="meta-item">
+          <span>Pelaksana</span>
+          <strong>Forum Pemuda Sulawesi Tengah (FPS)</strong>
+        </div>
+        <div class="meta-item">
+          <span>Skala &amp; Lokasi</span>
+          <strong>Main Event 2 Hari (Palu) &amp; 4 Zona Roadshow</strong>
+        </div>
+        <div class="meta-item">
+          <span>Target Penonton</span>
+          <strong>10.000 – 15.000 Orang / Hari</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- BAGIAN I -->
+      <section>
+        <h2 class="section-title">I. Ringkasan Eksekutif Proposal</h2>
+        <div class="info-grid">
+          <div>
+            <div class="info-label">Nama Kegiatan</div>
+            <div class="info-value">Sulteng Soundscape / Berani Harmoni Fest 2027</div>
+          </div>
+          <div>
+            <div class="info-label">Tema</div>
+            <div class="info-value"><em>"Dari Lembah hingga Pesisir, Satu Nada Sulawesi Tengah"</em></div>
+          </div>
+          <div>
+            <div class="info-label">Pelaksana</div>
+            <div class="info-value">Forum Pemuda Sulawesi Tengah (FPS) / Panitia Pelaksana</div>
+          </div>
+          <div>
+            <div class="info-label">Rangkaian Waktu</div>
+            <div class="info-value">
+              Roadshow &amp; Audisi 4 Zona: Februari – Maret 2027<br />
+              Main Event (2 Hari): April 2027
+            </div>
+          </div>
+        </div>
+
+        <p style="font-weight: 700; margin-bottom: 4px; color: var(--primary); font-size: 13px;">Tujuan Utama:</p>
+        <ol class="clean-list">
+          <li>Wadah unjuk bakat dan regenerasi musisi dari 13 kabupaten/kota di Sulawesi Tengah.</li>
+          <li>Mendorong perputaran ekonomi kreatif, pariwisata, dan UMKM lokal.</li>
+          <li>Memperkuat kolaborasi antara pemuda, pemerintah daerah, dan sektor swasta/industri di Sulteng.</li>
+        </ol>
+      </section>
+
+      <!-- BAGIAN II -->
+      <section>
+        <h2 class="section-title">II. Estimasi Rencana Anggaran Biaya (RAB)</h2>
+        <p style="margin-bottom: 10px; color: var(--text-muted); font-size: 12.5px;">
+          Anggaran di bawah ini disusun untuk standar festival musik regional berskala besar (menghadirkan <em>guest star</em> nasional + produksi panggung profesional).
+        </p>
+
+        <h3 class="sub-title">1. Roadshow &amp; Audisi 4 Zona (Pra-Event)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Komponen</th>
+              <th style="width: 44%;">Rincian</th>
+              <th class="text-right" style="width: 22%;">Estimasi Biaya (Rp)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Komponen">Operasional &amp; Perjalanan Tim</td>
+              <td data-label="Rincian">4 zona (Barat, Utara, Tengah, Timur)</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 80.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Sewa Sound &amp; Mini Stage</td>
+              <td data-label="Rincian">4 titik lokasi @ Rp 20.000.000</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 80.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Honorarium Juri &amp; MC Zona</td>
+              <td data-label="Rincian">4 titik lokasi @ Rp 10.000.000</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 40.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Akomodasi Finalis ke Lokasi Puncak</td>
+              <td data-label="Rincian">Subsidi transport 13 perwakilan kab/kota</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 65.000.000</td>
+            </tr>
+            <tr class="subtotal-row">
+              <td colspan="2">Subtotal Pra-Event</td>
+              <td class="text-right">Rp 265.000.000</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-title">2. Produksi Panggung &amp; Teknis (Main Event 2 Hari)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Komponen</th>
+              <th style="width: 44%;">Rincian</th>
+              <th class="text-right" style="width: 22%;">Estimasi Biaya (Rp)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Komponen">Main Stage &amp; Rigging</td>
+              <td data-label="Rincian">Ukuran 16x10 m + Barikade</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 120.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Sound System &amp; Lighting</td>
+              <td data-label="Rincian">Kapasitas 80.000–100.000 Watt + Lighting Konser</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 180.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">LED Videotron &amp; Visual</td>
+              <td data-label="Rincian">Backdrop utama + sayap kiri/kanan + operator</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 95.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Genset &amp; Instalasi Listrik</td>
+              <td data-label="Rincian">2 unit Genset Silent (150–250 KVA) + BBM</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 45.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Cultural &amp; Indie Stage (2 Panggung)</td>
+              <td data-label="Rincian">Paket panggung, sound, &amp; lighting standar</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 110.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Tenda Sarnafil UMKM &amp; Backstage</td>
+              <td data-label="Rincian">40 unit tenda UMKM + 5 tenda VIP/Artis/Medis</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 80.000.000</td>
+            </tr>
+            <tr class="subtotal-row">
+              <td colspan="2">Subtotal Produksi</td>
+              <td class="text-right">Rp 630.000.000</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-title">3. Pengisi Acara (Line-up &amp; Talent)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Komponen</th>
+              <th style="width: 44%;">Rincian</th>
+              <th class="text-right" style="width: 22%;">Estimasi Biaya (Rp)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Komponen">Guest Star Nasional (2–3 Band/Solois)</td>
+              <td data-label="Rincian">Fee artis (estimasi tier menengah–atas)</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 600.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Hospitality &amp; Tiket Pesawat Artis</td>
+              <td data-label="Rincian">Tiket PP, hotel bintang 4, mobil &amp; konsumsi</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 150.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Musisi Lokal &amp; Etnik Tradisional</td>
+              <td data-label="Rincian">15 penampil/sanggar @ Rp 5.000.000</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 75.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">MC Nasional/Regional &amp; DJ Set</td>
+              <td data-label="Rincian">2 Hari pelaksanaan</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 35.000.000</td>
+            </tr>
+            <tr class="subtotal-row">
+              <td colspan="2">Subtotal Talent</td>
+              <td class="text-right">Rp 860.000.000</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-title">4. Publikasi, Promosi &amp; Ticketing</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Komponen</th>
+              <th style="width: 44%;">Rincian</th>
+              <th class="text-right" style="width: 22%;">Estimasi Biaya (Rp)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Komponen">Desain, Video Teaser &amp; Dokumentasi</td>
+              <td data-label="Rincian">Tim kreatif, drone, aftermovie</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 45.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Media Outdoor (Baliho, Spanduk, Videotron)</td>
+              <td data-label="Rincian">Cetak &amp; sewa titik strategis se-Sulteng</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 65.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Digital Ads &amp; Kolaborasi Media/KOL</td>
+              <td data-label="Rincian">Promosi IG/TikTok &amp; media lokal</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 40.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Sistem Ticketing &amp; Gelang (Wristband)</td>
+              <td data-label="Rincian">Platform e-ticket + cetak 20.000 gelang</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 35.000.000</td>
+            </tr>
+            <tr class="subtotal-row">
+              <td colspan="2">Subtotal Promosi &amp; Tiket</td>
+              <td class="text-right">Rp 185.000.000</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-title">5. Perizinan, Keamanan &amp; Operasional Panitia</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Komponen</th>
+              <th style="width: 44%;">Rincian</th>
+              <th class="text-right" style="width: 22%;">Estimasi Biaya (Rp)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Komponen">Perizinan &amp; Sewa Lahan</td>
+              <td data-label="Rincian">Izin keramaian, lokasi, &amp; pajak hiburan (estimasi)</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 60.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Keamanan &amp; Pengamanan</td>
+              <td data-label="Rincian">Koordinasi TNI/Polri, Satpol PP, &amp; Security Event</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 75.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Medis &amp; Ambulans</td>
+              <td data-label="Rincian">2 unit ambulans, tim medis, obat-obatan</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 20.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Konsumsi Panitia &amp; Crew</td>
+              <td data-label="Rincian">150 orang x 3 hari (persiapan + hari H)</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 45.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Seragam Panitia &amp; ID Card</td>
+              <td data-label="Rincian">Kaos/PDL panitia + Lanyard</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 25.000.000</td>
+            </tr>
+            <tr>
+              <td data-label="Komponen">Kebersihan &amp; Pengelolaan Sampah</td>
+              <td data-label="Rincian">Tim kebersihan &amp; drop box terpilah</td>
+              <td data-label="Estimasi Biaya" class="text-right">Rp 15.000.000</td>
+            </tr>
+            <tr class="subtotal-row">
+              <td colspan="2">Subtotal Operasional</td>
+              <td class="text-right">Rp 240.000.000</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-title">6. Rekapitulasi Total Anggaran</h3>
+        <div class="summary-box">
+          <div class="summary-line">
+            <span>Total Biaya (Subtotal 1–5)</span>
+            <strong>Rp 2.180.000.000</strong>
+          </div>
+          <div class="summary-line">
+            <span>Dana Tak Terduga (5%)</span>
+            <strong>Rp 109.000.000</strong>
+          </div>
+          <div class="summary-line">
+            <span>Grand Total Kebutuhan Dana</span>
+            <span>Rp 2.289.000.000</span>
+          </div>
+          <div class="terbilang">(Dua Miliar Dua Ratus Delapan Puluh Sembilan Juta Rupiah)</div>
+        </div>
+      </section>
+
+      <!-- BAGIAN III -->
+      <section>
+        <h2 class="section-title">III. Proyeksi Pemasukan &amp; Skema Penutupan Biaya</h2>
+        <p style="margin-bottom: 10px; color: var(--text-muted); font-size: 12.5px;">
+          Agar acara tetap sehat secara finansial dan tidak bergantung pada satu sumber, skema pemasukan dibagi menjadi tiga pilar:
+        </p>
+
+        <div class="income-cards">
+          <div class="income-card">
+            <div class="income-card-header">
+              <h4>1. Sponsorship</h4>
+              <span class="income-target">Target: Rp 1.350.000.000</span>
+            </div>
+            <ul class="clean-list">
+              <li><em>Title Sponsor / Platinum</em> (2 perusahaan): @ Rp 300.000.000 = <strong>Rp 600.000.000</strong></li>
+              <li><em>Gold Sponsor</em> (3 perusahaan): @ Rp 150.000.000 = <strong>Rp 450.000.000</strong></li>
+              <li><em>Silver / Supporting Sponsor</em> (6 perusahaan): @ Rp 50.000.000 = <strong>Rp 300.000.000</strong></li>
+            </ul>
+          </div>
+
+          <div class="income-card">
+            <div class="income-card-header">
+              <h4>2. Penjualan Tiket</h4>
+              <span class="income-target">Target: Rp 850.000.000</span>
+            </div>
+            <ul class="clean-list">
+              <li><em>Early Bird</em> (2.000 tiket x Rp 50.000) = <strong>Rp 100.000.000</strong></li>
+              <li><em>Presale</em> (5.000 tiket x Rp 75.000) = <strong>Rp 375.000.000</strong></li>
+              <li><em>Normal / On The Spot</em> (2.500 tiket x Rp 100.000) = <strong>Rp 250.000.000</strong></li>
+              <li><em>VIP Package</em> (500 tiket x Rp 250.000) = <strong>Rp 125.000.000</strong></li>
+            </ul>
+          </div>
+
+          <div class="income-card">
+            <div class="income-card-header">
+              <h4>3. Tenants UMKM &amp; Hibah/Dukungan Pemda</h4>
+              <span class="income-target">Target: Rp 250.000.000</span>
+            </div>
+            <ul class="clean-list">
+              <li>Sewa 40 <em>booth</em> UMKM/Kuliner (@ Rp 1.500.000 – Rp 2.500.000) = <strong>Rp 80.000.000</strong></li>
+              <li>Dukungan/Kemitraan Pemerintah Daerah &amp; Dinas terkait = <strong>Rp 170.000.000</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-line" style="border-bottom: none; padding: 2px 0; margin: 0;">
+            <span>Total Proyeksi Pemasukan</span>
+            <span>Rp 2.450.000.000</span>
+          </div>
+        </div>
+
+        <div class="surplus-banner">
+          <div>
+            <strong>Estimasi Surplus</strong><br />
+            <span style="font-size: 11.5px;">(Untuk kas organisasi / pengembangan program lanjutan)</span>
+          </div>
+          <div class="amount">± Rp 161.000.000</div>
+        </div>
+      </section>
+
+      <!-- LEMBAR PENGESAHAN -->
+      <section class="signature-section">
+        <div>
+          <p>Mengetahui,</p>
+          <p><strong>Ketua Forum Pemuda Sulawesi Tengah</strong></p>
+          <div class="signature-space"></div>
+          <p class="signature-name">(....................................................)</p>
+        </div>
+        <div>
+          <p>Palu, .......................... 2026/2027</p>
+          <p><strong>Ketua Panitia Pelaksana</strong></p>
+          <div class="signature-space"></div>
+          <p class="signature-name">(....................................................)</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>
